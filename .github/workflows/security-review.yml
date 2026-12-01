@@ -72,13 +72,13 @@ jobs:
 
       # FirneyGroup fork with OAuth (upstream still lacks oauth input as of pin).
       # Sync: gh repo sync FirneyGroup/claude-code-security-review
-      # Pin: 657c445 (fork main, OAuth support). Re-pin after sync.
+      # Pin: ea5eec0 (OAuth support, Node 22, Claude Code 2.1.295). Re-pin after sync.
       - name: Claude Code Security Review
         id: security
-        uses: FirneyGroup/claude-code-security-review@657c44557a3ef75ddbc3e684e3f455e5d87773b0
+        uses: FirneyGroup/claude-code-security-review@ea5eec044c58c8b7db17342655e509a934b3c677
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude-model: claude-opus-5
+          claude-model: claude-opus-5-5
           run-every-commit: true
           # We post summary + inlines ourselves so later commits can still comment
           # (upstream script skips ALL inlines if any prior Security Issue exists).
@@ -157,7 +157,7 @@ jobs:
 
           - **PR:** #${PR}
           - **Head:** \`${SHA}\`
-          - **Model:** \`claude-opus-5\`
+          - **Model:** \`claude-opus-5-5\`
           - **Security step:** ${SECURITY_OUTCOME}
           - **Status:** ${STATUS}
           - **Findings:** ${FINDINGS}
